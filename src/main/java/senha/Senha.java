@@ -33,8 +33,27 @@ public class Senha {
      *
      * @return Um lógico se é ou não uma senha válida.
      */
-    public boolean eValida() {            
-
+    public boolean eValida() {   
+        // if senha lenght = 8;
+        if (this.senha == null || this.senha.length()<8){
+                return false;
+        }
+        
+        // if contém caractere maiusculo;
+        else if (!this.senha.matches(".*[A-Z].*")) {
+            return false;
+        }
+        
+        // if contem um numero;
+        else if (!this.senha.matches(".*[0-9].*")) {
+            return false;
+        }
+        
+        // if contem caractere especial;
+        else if (!this.senha.matches(".*[!@#$%^&*()_+\\-={}\\[\\]|;:'\",.<>/?].*")) {
+            return false;
+        }
+    
         return true;
     }   
  }
